@@ -288,7 +288,79 @@ export const portfolioGames: PortfolioGame[] = [
 	},
 ];
 
-export const currentGamePitch = {
-	title: "Next project (WIP)",
-	body: "A new build-focused RTS experiment—design docs, blockout maps, and tooling are in progress. Swap the carousel to older titles for shipped work.",
+export const rtsEngineeringCase = {
+	id: "rts-engineering",
+	title: "Engineering an RTS in Unity",
+	summary:
+		"I’m building a squad-based real-time strategy game with Unity ECS. It’s where I explore data-oriented architecture, performance engineering, and how to give coding agents a workflow with evidence I can review.",
+	architecture:
+		"The simulation uses Unity’s Entity Component System (ECS), with unmanaged gameplay data and Burst-compiled systems. Keeping simulation separate from rendering makes it possible to measure a single system in the Unity Editor and then check the change in a running mission.",
+	technologies: [
+		"Unity",
+		"C#",
+		"ECS / DOTS",
+		"Burst",
+		"Unity Jobs",
+		"Unity Test Framework",
+		"Codex",
+		"Cursor",
+		"Beads",
+		"Git worktrees",
+	],
+	metrics: [
+		{
+			label: "Combat phase median time",
+			value: "−92%",
+			detail:
+				"10.0026 → 0.7996 ms per tick for 2,048 squad members in an isolated line-of-sight fixture. The update ran as native Burst code. Across the phase benchmark suite, 6,912 unprofiled samples recorded zero main-thread managed allocations. The focused gate passed 62/62 tests.",
+		},
+		{
+			label: "Squad targeting median time",
+			value: "−73%",
+			detail:
+				"6.3043 → 1.7005 ms per tick in an isolated dense fixture with 512 member scans per tick. Members reused squad-level candidates while keeping individual targeting checks. The gate passed 92/92 tests.",
+		},
+		{
+			label: "Spatial-grid lookups",
+			value: "8× fewer",
+			detail:
+				"1,476,096 → 184,512 lookups per tick in the same targeting fixture. The shared search preserved each member’s shortlist and falls back to independent searches when the shared set exceeds capacity.",
+		},
+		{
+			label: "Pause visual regression",
+			value: "Pixel-identical",
+			detail:
+				"Soldier close-ups matched before and during pause. The runtime check covered 186 paused frames, 283 transforms, and 124 rendered attachments. The focused gate passed 11/11 tests.",
+		},
+	],
+	benchmarkScope:
+		"The timings come from matched, isolated Unity Editor benchmarks. A separate 600-frame mission comparison for the targeting change saw median main-thread frame time rise from 9.7216 to 9.8962 ms (+1.8%). The measured speedups apply to those subsystems. Full-game FPS remains unestablished.",
+	workflowIntro:
+		"I define the task and what counts as a pass. Coding agents can then take an assigned task through implementation, verification, and integration under the project’s rules.",
+	workflow: [
+		{
+			title: "Scope the task",
+			detail: "Claim a Bead with acceptance criteria and a verification plan.",
+		},
+		{
+			title: "Isolate the change",
+			detail:
+				"Work in a dedicated Git worktree so concurrent tasks can use separate checkouts.",
+		},
+		{
+			title: "Implement",
+			detail:
+				"Make a scoped change within the project’s ECS and authoring rules.",
+		},
+		{
+			title: "Verify and fix",
+			detail:
+				"Compile, run focused Unity tests and a runtime scenario, and repeat matched benchmarks where relevant. Fix failures and rerun the checks.",
+		},
+		{
+			title: "Merge and close",
+			detail:
+				"Record the evidence and close the Bead after verification passes and the change is merged.",
+		},
+	],
 };
