@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="sv">
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <meta name="theme-color" content="#a0e2ef" />
+  <title>Gôtt vilse! • Göteborg</title>
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #092e49;
+      background: linear-gradient(#8fd9ef, #def8ed 58%, #fff5db);
+      font:
+        16px system-ui,
+        sans-serif;
+      text-align: center;
+    }
+    main {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      max-width: 600px;
+      margin: auto;
+      padding: max(14px, env(safe-area-inset-top)) 18px
+        max(16px, env(safe-area-inset-bottom));
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    header {
+      font-weight: 850;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    a {
+      color: inherit;
+    }
+    header a {
+      text-decoration: none;
+      border: 1px solid #16365255;
+      border-radius: 22px;
+      padding: 8px 13px;
+    }
+    h1,
+    h2 {
+      font-family: Arial, sans-serif;
+      font-weight: 1000;
+      letter-spacing: -0.06em;
+      margin: 10px 0 4px;
+      line-height: 1;
+    }
+    h1 {
+      font-size: clamp(46px, 8.5vh, 85px);
+      transform: rotate(-4deg);
+      text-shadow: 0 4px white;
+    }
+    h2 {
+      font-size: 32px;
+    }
+    p {
+      margin: 8px 0;
+      font-weight: 550;
+      font-size: 15px;
+    }
+    #stage {
+      position: relative;
+      flex: 1 0 205px;
+      max-height: 52vh;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    button,
+    input {
+      font: inherit;
+      border: 0;
+      border-radius: 18px;
+      color: inherit;
+      padding: 14px;
+      width: 100%;
+      min-height: 48px;
+    }
+    button {
+      background: #ffcf39;
+      box-shadow: 0 4px #d99218;
+      font-weight: 850;
+      cursor: pointer;
+      margin: 5px 0 8px;
+      transition: transform 0.15s;
+    }
+    button:active {
+      transform: translateY(3px);
+    }
+    button.secondary {
+      background: #103952;
+      color: white;
+      box-shadow: 0 4px #061e31;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    input {
+      background: #ffffffac;
+      border: 1px solid #08335044;
+      text-align: center;
+    }
+    small {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin: 6px 0;
+    }
+    #map {
+      border-radius: 20px;
+      min-height: 235px;
+      flex: 1;
+      margin: 10px 0;
+      border: 3px solid white;
+      box-shadow: 0 6px 18px #20425322;
+      background: #cee3ec;
+    }
+    #map a {
+      font-size: 10px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #panel {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .tag {
+      display: inline-block;
+      background: #ffffff9c;
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 30px;
+      padding: 7px 14px;
+    }
+    #notice {
+      color: #8e3720;
+    }
+    #scores .row {
+      padding: 9px 14px;
+      background: #ffffff90;
+      border-radius: 12px;
+      margin: 5px 0;
+    }
+    #scores {
+      max-height: 23vh;
+      overflow: auto;
+    }
+    #scores b {
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <main>
+    <header>
+      <span>⚓ &nbsp; GÖTEBORG &nbsp; / &nbsp; 031</span
+      ><a href="./" id="exit">Börja om</a>
+    </header>
+    <div id="title"></div>
+    <div id="stage"></div>
+    <div id="map" hidden></div>
+    <div id="panel">
+      <div id="actions"></div>
+      <div id="scores"></div>
+      <small id="status" role="status"></small>
+      <small id="notice" role="alert"></small>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const places = [
+      [
+        "Älvsborgsbron",
+        57.69086,
+        11.90158,
+        "Här är det häng över älven.",
+        "En bärande del av stan.",
+      ],
+      [
+        "Skansen Kronan",
+        57.69667,
+        11.95472,
+        "Högt över kanelbullarna i Haga.",
+        "Kronan på verket!",
+      ],
+      [
+        "Läppstiftet",
+        57.71333,
+        11.96778,
+        "Här sätter man färg på Lilla Bommen.",
+        "Puss på kajen!",
+      ],
+      [
+        "Eriksbergskranen",
+        57.6976,
+        11.909,
+        "Ett tungt lyft på Hisingen.",
+        "Den här kranen ger inget vatten.",
+      ],
+      [
+        "Masthuggskyrkan",
+        57.69704,
+        11.93742,
+        "En röd silhuett ovanför Stigberget.",
+        "Här är utsikten himmelsk.",
+      ],
+      [
+        "Lisebergshjulet",
+        57.6954,
+        11.9924,
+        "Här blir till och med kaniner åksjuka.",
+        "Nu är det jul igen. Eller hjul.",
+      ],
+      [
+        "Feskekôrka",
+        57.70111,
+        11.95778,
+        "Vid vallgraven predikas det om dagens fångst.",
+        "Du är la en fena på det här!",
+      ],
+      [
+        "Vinga fyr",
+        57.63206,
+        11.60131,
+        "Långt västerut där Evert Taube växte upp.",
+        "Ett lysande exempel på västkusten.",
+      ],
+      [
+        "Ullevi",
+        57.7059,
+        11.9878,
+        "Här kan ett helt hav av Håkan-fans sjunga med.",
+        "Du tog dig hela vägen till arenan!",
+      ],
+      [
+        "Karlatornet",
+        57.7098,
+        11.9393,
+        "På Lindholmen är det långt till översta våningen.",
+        "Här snackar vi höga poäng.",
+      ],
+    ];
+    // Miniatures share one scene and one renderer.
+    const stage = $("stage"),
+      T = window.THREE;
+    let renderer,
+      scene,
+      camera,
+      model,
+      angle,
+      target,
+      drag,
+      frame,
+      last = 0,
+      spin;
+    const navy = 0x143952,
+      white = 0xfff6de,
+      red = 0xe35338,
+      blue = 0x148bd0,
+      green = 0x43ac88,
+      gold = 0xffbd18,
+      stone = 0x9f9490;
+    function mesh(geometry, color, x, y, z) {
+      const m = new T.Mesh(
+        geometry,
+        new T.MeshStandardMaterial({
+          color,
+          flatShading: true,
+          roughness: 0.8,
+        }),
+      );
+      m.position.set(x, y, z);
+      model.add(m);
+      return m;
+    }
+    function box(c, x, y, z, w, h, d) {
+      return mesh(new T.BoxGeometry(w, h, d), c, x, y, z);
+    }
+    function cyl(c, x, y, z, r, h, top = r, n = 16) {
+      return mesh(new T.CylinderGeometry(top, r, h, n), c, x, y, z);
+    }
+    function rod(c, a, b, r = 0.04) {
+      const v = new T.Vector3(...a),
+        u = new T.Vector3(...b).sub(v);
+      v.addScaledVector(u, 0.5);
+      const m = cyl(c, ...v.toArray(), r, u.length());
+      m.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), u.normalize());
+    }
+    function animate(now) {
+      frame = 0;
+      if (stage.hidden) return;
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (spin && !drag) target += dt * 0.15;
+      angle += (target - angle) * (1 - Math.exp(-11 * dt));
+      model.rotation.y = angle;
+      renderer.render(scene, camera);
+      if (spin || Math.abs(target - angle) > 0.001)
+        frame = requestAnimationFrame(animate);
+    }
+    function redraw() {
+      if (renderer && !frame) frame = requestAnimationFrame(animate);
+    }
+    function resize() {
+      if (!renderer || !stage.clientWidth) return;
+      const w = stage.clientWidth,
+        h = stage.clientHeight,
+        s = Math.max(4.5, (5.75 * h) / w);
+      renderer.setSize(w, h, false);
+      Object.assign(camera, {
+        left: (-s * w) / h,
+        right: (s * w) / h,
+        top: s,
+        bottom: -s,
+      });
+      camera.updateProjectionMatrix();
+      redraw();
+    }
+    function draw(i) {
+      stage.replaceChildren();
+      try {
+        if (!renderer) {
+          const gl = new T.WebGLRenderer({ antialias: true, alpha: true });
+          renderer = gl;
+          gl.setPixelRatio(Math.min(2, devicePixelRatio));
+          scene = new T.Scene();
+          camera = new T.OrthographicCamera(-6, 6, 5, -5, 0.1, 80);
+          camera.position.set(0, 10, 20);
+          camera.lookAt(0, 1.35, 0);
+          scene.add(new T.HemisphereLight(0xfffaff, 0xbbe1fa, 2));
+          const sun = new T.DirectionalLight(0xffefd2, 2.4);
+          sun.position.set(-5, 9, 5);
+          scene.add(sun);
+          new ResizeObserver(resize).observe(stage);
+        }
+      } catch {
+        stage.innerHTML = "<p>3D saknas i webbläsaren. Kör på ledtråden!</p>";
+        return;
+      }
+      stage.append(renderer.domElement);
+      if (model) {
+        scene.remove(model);
+        model.children.forEach((m) => {
+          m.geometry.dispose();
+          m.material.dispose();
+        });
+      }
+      model = new T.Group();
+      scene.add(model);
+      angle = target = -0.74;
+      spin = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const sides = [-1, 1];
+      cyl(0x146e99, 0, -0.55, 0, 4.85, 0.65, 5, 48);
+      cyl(0x34bfce, 0, -0.18, 0, 5, 0.16, 5, 48);
+      for (let j = 0; j < 32; j++) {
+        let a = j * 2.4,
+          r = 4.1 + (j % 4) * 0.18;
+        box(
+          0x99f4ed,
+          Math.cos(a) * r,
+          -0.08,
+          Math.sin(a) * r,
+          0.22 + (j % 3) * 0.13,
+          0.02,
+          0.07,
+        );
+      }
+      if (i !== 0) {
+        cyl(0xcc9b65, 0, 0.03, 0, 3.8, 0.29, 3.8, 32);
+        cyl(
+          [1, 4, 5, 8].includes(i) ? 0x8ac957 : 0xffdd9b,
+          0,
+          0.2,
+          0,
+          3.85,
+          0.12,
+          3.85,
+          32,
+        );
+        for (const x of sides)
+          for (const z of [-1, 1]) {
+            let h = x * z > 0 ? 1.65 : 1.15;
+            cyl(0x915436, x * 3, 0.6, z, 0.11, 0.8);
+            cyl(green, x * 3, h * 0.55 + 0.6, z, 0.55, h, 0, 7);
+          }
+      }
+      if (i === -1) {
+        for (let z of [-0.61, 0.61]) {
+          box(navy, 0, 0.32, z, 7, 0.1, 0.12);
+          for (let x of [-1.9, 1.9]) {
+            let wheel = cyl(navy, x, 0.71, z * 1.35, 0.4, 0.4);
+            wheel.rotation.x = Math.PI / 2;
+          }
+        }
+        box(blue, 0, 1.23, 0, 5.7, 1.05, 1.94);
+        box(white, 0, 2.3, 0, 5.63, 1.31, 1.89);
+        box(blue, 0, 3, 0, 5.85, 0.2, 2.08);
+        for (let s of sides) {
+          for (let x = -2.2; x < 2.6; x += 1.1)
+            box(navy, x, 2.3, s * 0.95, 0.94, 0.89, 0.06);
+          box(navy, s * 2.83, 2.3, 0, 0.08, 0.92, 1.63);
+          box(white, 0, 1.47, s * 0.98, 5.69, 0.13, 0.04);
+          for (let z of [-0.56, 0.56])
+            box(gold, s * 2.88, 1.19, z, 0.1, 0.27, 0.27);
+          rod(navy, [0, 3, 0], [s * 0.88, 3.6, 0], 0.065);
+          rod(navy, [0, 4.2, 0], [s * 0.88, 3.6, 0], 0.065);
+        }
+        box(navy, 0, 4.2, 0, 0.18, 0.1, 1.6);
+        box(gold, 1.1, 1.88, 1, 1, 2.18, 0.08);
+        box(navy, 1.1, 2.24, 1.06, 0.77, 1.18, 0.05);
+      } else if (i === 0) {
+        box(0x388872, 0, 1, 0, 9, 0.35, 1.55);
+        for (let x of [-2.5, 2.5]) {
+          for (let z of sides) box(0x489a80, x, 2.19, z, 0.32, 4.6, 0.32);
+          for (let y of [1, 3.9]) box(0x489a80, x, y, 0, 0.32, 0.34, 2);
+        }
+        for (let z of sides)
+          for (let k = -9; k < 9; k++) {
+            let y = (n) =>
+              1.48 + 2.9 * (Math.min(Math.abs(n), 10 - Math.abs(n)) / 5) ** 2;
+            rod(navy, [k / 2, y(k), z], [(k + 1) / 2, y(k + 1), z]);
+            rod(white, [k / 2, 1, z], [k / 2, y(k), z], 0.025);
+          }
+      } else if (i === 1) {
+        cyl(stone, 0, 1.5, 0, 2.18, 2.5, 2, 8);
+        cyl(navy, 0, 3.22, 0, 2.19, 1, 0.48, 8);
+        for (let k = 0; k < 16; k++) {
+          let a = (k * Math.PI) / 8;
+          box(
+            navy,
+            Math.cos(a) * 2.02,
+            2,
+            Math.sin(a) * 2.02,
+            0.29,
+            0.45,
+            0.29,
+          );
+          if (k % 2 === 0)
+            rod(
+              gold,
+              [0.46 * Math.cos(a), 3.85, 0.46 * Math.sin(a)],
+              [0.7 * Math.cos(a), 4.56, 0.7 * Math.sin(a)],
+              0.11,
+            );
+        }
+        cyl(gold, 0, 3.9, 0, 0.59, 0.37);
+      } else if (i === 2 || i === 9) {
+        for (let k = 0; k < 16; k++) {
+          const tall = i === 9,
+            w = tall ? 1.44 : 2.5 - Math.max(0, k - 12) * 0.48;
+          let m = box(
+            tall
+              ? k % 2
+                ? 0x649dbc
+                : 0xbbdeea
+              : k > 11 || k % 4 === 0
+                ? red
+                : k % 2
+                  ? white
+                  : navy,
+            tall ? 0 : (w - 2.5) / 2,
+            0.44 + k * 0.32,
+            0,
+            w,
+            0.33,
+            1.48,
+          );
+          if (tall) m.rotation.y = Math.min(1, Math.max(0, (k - 5) / 6)) * 0.96;
+        }
+        if (i === 2)
+          for (let s of sides) {
+            box(red, s * 1.35, 1.95, 0, 0.36, 3.4, 1.6);
+            box(white, s * 1.9, 1, 0, 0.8, 1.45, 1.5);
+          }
+      } else if (i === 3) {
+        for (let x of [-2, 2])
+          for (let z of sides)
+            rod(red, [x * 1.3, 0.3, z * 1.6], [x, 4, 0], 0.21);
+        box(red, 0, 4, 0, 7, 0.7, 0.85);
+        box(red, -1, 4.6, 0, 1, 0.65, 0.82);
+        for (let x of [-0.2, 0.2]) rod(navy, [x, 4, 0], [x, 2, 0]);
+        box(gold, 0, 2, 0, 0.67, 0.39, 0.45);
+      } else if (i === 4 || i === 6) {
+        const church = i === 4;
+        box(church ? 0xb54b23 : white, 0, 1, 0, 4, 1.5, 2);
+        for (let s of sides) {
+          box(
+            church ? 0x53756b : navy,
+            0,
+            2.23,
+            s * 0.62,
+            4.4,
+            0.15,
+            1.91,
+          ).rotation.x = s * 0.82;
+          for (let x = -1.65; x < 2; x += 0.66) {
+            box(blue, x, 1.11, s * 1.01, 0.36, 0.95, 0.07);
+            if (!church)
+              rod(white, [x - 0.31, 0.28, s * 1.65], [x - 0.31, 2.88, 0], 0.1);
+          }
+        }
+        if (church) {
+          box(0xaf4526, -1.35, 2, 0, 1.46, 3.55, 1.6);
+          cyl(0x467c72, -1.35, 4.5, 0, 1.27, 1.75, 0, 4).rotation.y = 0.785;
+          box(gold, -1.35, 5.46, 0, 0.1, 0.76, 0.1);
+          box(gold, -1.35, 5.61, 0, 0.5, 0.1, 0.1);
+        }
+      } else if (i === 5) {
+        mesh(new T.TorusGeometry(2.27, 0.1, 8, 48), white, 0, 3, 0);
+        for (let k = 0; k < 16; k++) {
+          let x = 2.27 * Math.cos((k * Math.PI) / 8),
+            y = 3 + 2.27 * Math.sin((k * Math.PI) / 8);
+          rod(white, [0, 3, 0], [x, y, 0]);
+          box(k % 2 ? red : gold, x, y, 0, 0.46, 0.44, 0.55);
+        }
+        for (let x of sides)
+          for (let z of sides) rod(navy, [x, 0.28, z], [0, 3, 0], 0.1);
+      } else if (i === 7) {
+        cyl(stone, 0, 2, 0, 1.18, 3.5, 0.87, 8);
+        cyl(navy, 0, 3.8, 0, 1.14, 0.2);
+        cyl(gold, 0, 4.25, 0, 0.68, 0.8);
+        cyl(red, 0, 4.9, 0, 0.87, 0.61, 0);
+        box(red, 2, 0.8, 0, 1.3, 1, 1);
+        box(white, 2, 1.4, 0, 1.55, 0.18, 1.25);
+      } else {
+        box(green, 0, 0.32, 0, 4, 0.1, 2);
+        for (let k = 0; k < 44; k++) {
+          let a = (k * Math.PI) / 22,
+            h = 0.64 + 1.65 * Math.sin(a) ** 4;
+          box(
+            k % 2 ? white : stone,
+            2.82 * Math.cos(a),
+            0.25 + h / 2,
+            2.18 * Math.sin(a),
+            0.52,
+            h,
+            0.49,
+          ).rotation.y = -a;
+        }
+      }
+      resize();
+    }
+    stage.onpointerdown = (e) => {
+      drag = e.clientX;
+      spin = false;
+      stage.setPointerCapture(e.pointerId);
+    };
+    stage.onpointermove = (e) => {
+      if (drag != null) {
+        target += (e.clientX - drag) * 0.014;
+        drag = e.clientX;
+        redraw();
+      }
+    };
+    stage.onlostpointercapture = () => (drag = null);
+    // The host owns the deck, guesses, scores and phase. Guests receive only the current round.
+    const room = location.hash.slice(1),
+      host = !/^gbg-[a-f0-9]{24}$/.test(room);
+    const randomId = () =>
+      Array.from(crypto.getRandomValues(new Uint8Array(12)), (v) =>
+        v.toString(16).padStart(2, "0"),
+      ).join("");
+    const id = host ? "host" : sessionStorage.getItem(room) || randomId();
+    if (!host) sessionStorage.setItem(room, id);
+    const links = new Map(),
+      players = new Map();
+    let peer,
+      channel,
+      invite,
+      joined = false,
+      deck = [],
+      round = 0,
+      phase = "lobby",
+      current,
+      guess,
+      map,
+      markers,
+      view = "",
+      nickname,
+      retry,
+      epoch = 0;
+    const button = (key, label, secondary = false) =>
+      '<button id="' +
+      key +
+      '" class="' +
+      (secondary ? "secondary" : "") +
+      '">' +
+      label +
+      "</button>";
+    function home() {
+      $("exit").hidden = host;
+      $("title").innerHTML =
+        "<h1>Gôtt vilse!</h1><p>Fem platser. Hur väl kan du Göteborg?</p>";
+      draw(-1);
+      $("actions").innerHTML =
+        '<p class="tag">↔ Dra för att snurra</p><input id="name" maxlength="18" aria-label="Spelarnamn" placeholder="Ditt namn (valfritt)" autocomplete="off">' +
+        (host
+          ? button("share", "Bjud in kompisar ↗", true)
+          : "<p>Du är inbjuden till en match!</p>") +
+        button("start", "Starta spel →");
+      if (host) $("share").onclick = share;
+      $("start").onclick = () => {
+        joined = true;
+        nickname =
+          $("name").value.trim() ||
+          (host ? "Kapten" : "Glenn " + id.slice(0, 3));
+        $("exit").hidden = false;
+        if (host) {
+          players.set(id, { name: nickname, total: 0 });
+          begin();
+        } else {
+          $("actions").innerHTML =
+            "<h2>Väntar på värden</h2><p>Spelet startar automatiskt när värden kör igång.</p>";
+          connect();
+        }
+      };
+    }
+    function begin() {
+      deck = places.map((_, i) => i);
+      for (let i = deck.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      for (const p of players.values()) p.total = 0;
+      round = 0;
+      epoch++;
+      next();
+    }
+    function next() {
+      round++;
+      current = deck[round - 1];
+      phase = "play";
+      for (const p of players.values()) {
+        delete p.point;
+        delete p.distance;
+        delete p.points;
+      }
+      sync();
+    }
+    function submit(pid, point) {
+      let p = players.get(pid);
+      if (
+        !p ||
+        phase !== "play" ||
+        p.point ||
+        !Array.isArray(point) ||
+        point.length !== 2 ||
+        !point.every(Number.isFinite) ||
+        Math.abs(point[0]) > 90 ||
+        Math.abs(point[1]) > 180
+      )
+        return;
+      p.point = point;
+      p.distance = Math.round(
+        L.latLng(point).distanceTo(places[current].slice(1, 3)),
+      );
+      p.points = Math.round(
+        1000 * Math.exp(-Math.max(0, p.distance - 50) / 1400),
+      );
+      if ([...players.values()].every((p) => p.point)) reveal();
+      else sync();
+    }
+    function reveal() {
+      if (phase !== "play") return;
+      phase = "result";
+      for (const p of players.values()) p.total += p.points || 0;
+      sync();
+    }
+    function sync() {
+      const list = Array.from(players, ([key, p]) => ({
+        key,
+        name: p.name,
+        total: p.total,
+        done: !!p.point,
+        ...(phase === "result" ? p : {}),
+      })).sort((a, b) => b.total - a.total);
+      const state = { epoch, round, current, phase, list };
+      for (const c of links.values()) if (c.open) c.send(state);
+      render(state);
+    }
+    function render(s) {
+      const mine = s.list.find((p) => p.key === id);
+      const key = [s.epoch, s.round, s.phase, mine?.done].join("/");
+      const done = s.list.filter((p) => p.done).length;
+      const result = s.phase === "result",
+        final = result && s.round === 5;
+      $("scores").replaceChildren();
+      if (s.phase !== "play") {
+        for (const p of s.list) {
+          let row = document.createElement("div");
+          row.className = "row";
+          let name = document.createElement("b"),
+            score = document.createElement("span");
+          name.textContent = p.name + (p.key === id ? " (du)" : "");
+          score.textContent = result
+            ? (p.done ? "+" + p.points : "Pass") + " · " + p.total + " p"
+            : "Redo ✓";
+          row.append(name, score);
+          $("scores").append(row);
+        }
+      }
+      if (s.phase === "lobby") {
+        $("status").textContent = host
+          ? s.list.length
+            ? s.list.length + " redo utöver dig"
+            : ""
+          : "Du är med, " + nickname + "!";
+        return;
+      }
+      $("status").textContent = result
+        ? host
+          ? ""
+          : final
+            ? "Värden kan starta en ny match."
+            : "Inväntar nästa plats …"
+        : done + " av " + s.list.length + " har gissat";
+      if (view === key) return;
+      view = key;
+      phase = s.phase;
+      round = s.round;
+      epoch = s.epoch;
+      current = s.current;
+      const [name, lat, lng, , pun] = places[current];
+      $("title").innerHTML =
+        '<div class="tag">RUNDA ' +
+        round +
+        " / 5 &nbsp; • &nbsp; " +
+        (mine?.total || 0) +
+        " P</div>";
+      if (result) {
+        $("title").innerHTML +=
+          "<h2>" +
+          name +
+          "</h2><p>" +
+          pun +
+          "</p><b>" +
+          (mine?.done
+            ? mine.distance.toLocaleString("sv-SE") +
+              " m ifrån · +" +
+              mine.points +
+              " p"
+            : "Ingen gissning") +
+          "</b>";
+        if (final) {
+          let winners = s.list.filter((p) => p.total === s.list[0].total);
+          let msg = document.createElement("p");
+          msg.textContent =
+            "🏆 " +
+            winners.map((p) => p.name).join(" & ") +
+            " vann med " +
+            s.list[0].total +
+            " p!";
+          $("title").append(msg);
+        }
+        showMap(true);
+        const answer = [lat, lng],
+          points = [answer];
+        for (const p of s.list)
+          if (p.point) {
+            L.polyline([p.point, answer], {
+              color: "#163652",
+              dashArray: "5 6",
+              weight: 2,
+            }).addTo(markers);
+            pin(p.point, p.key === id ? "#e34231" : "#3563a5", p.name);
+            points.push(p.point);
+          }
+        pin(answer, "#008658", "Rätt plats");
+        map.fitBounds(points, {
+          padding: [34, 34],
+          maxZoom: 16,
+          animate: false,
+        });
+        $("actions").innerHTML =
+          "<small>🟢 Rätt plats &nbsp; 🔴 Din gissning</small>" +
+          (host
+            ? button("next", final ? "Spela igen ↻" : "Nästa plats →")
+            : "");
+        if (host) $("next").onclick = final ? begin : next;
+      } else if (mine?.done) {
+        $("title").innerHTML +=
+          "<h2>Gissningen är låst!</h2><p>Håll i hatten, snart kommer facit.</p>";
+        showScene(true);
+        $("actions").innerHTML = host
+          ? button("force", "Visa facit för alla") +
+            "<small>De som inte hunnit gissa får 0 poäng.</small>"
+          : "";
+        if (host) $("force").onclick = reveal;
+      } else {
+        guess = null;
+        $("title").innerHTML += "<h2>Var är vi, änna?</h2>";
+        showScene();
+      }
+    }
+    function showScene(locked = false) {
+      $("map").hidden = true;
+      stage.hidden = false;
+      draw(current);
+      if (locked) return;
+      $("actions").innerHTML =
+        "<small>↔ Snurra med fingret</small>" +
+        button("hint", "Ge mig en ledtråd", true) +
+        button("open", "Öppna kartan →");
+      $("hint").onclick = () => ($("hint").textContent = places[current][3]);
+      $("open").onclick = () => showMap(false);
+      if (!renderer) $("hint").click();
+    }
+    function pin(point, color, label) {
+      const el = document.createElement("b");
+      el.textContent = label;
+      L.circleMarker(point, {
+        radius: 9,
+        color: "#fff",
+        weight: 3,
+        fillColor: color,
+        fillOpacity: 1,
+      })
+        .bindTooltip(el)
+        .addTo(markers);
+    }
+    function showMap(result) {
+      stage.hidden = true;
+      $("map").hidden = false;
+      if (!map) {
+        map = L.map("map", {
+          attributionControl: false,
+          maxBounds: [
+            [57.25, 10.8],
+            [58.2, 13],
+          ],
+          minZoom: 8,
+          maxZoom: 18,
+        });
+        L.control.attribution({ prefix: false }).addTo(map);
+        const tile = L.tileLayer(
+          "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          {
+            attribution:
+              '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+          },
+        ).addTo(map);
+        tile.on("tileerror", () => {
+          $("notice").textContent = "Kartan laddar dåligt. Prova att zooma.";
+        });
+        tile.on("tileload", () => {
+          $("notice").textContent = "";
+        });
+        markers = L.layerGroup().addTo(map);
+        map.on("click", (e) => {
+          if (phase !== "play" || !$("lock")) return;
+          guess = [e.latlng.lat, e.latlng.lng];
+          markers.clearLayers();
+          pin(guess, "#e34231", "Du");
+          $("lock").disabled = false;
+        });
+        new ResizeObserver(() => map.invalidateSize({ pan: false })).observe(
+          $("map"),
+        );
+      }
+      markers.clearLayers();
+      map.invalidateSize();
+      if (result) return;
+      $("actions").innerHTML =
+        '<small>Tryck för att sätta nålen. Nyp för att zooma.</small><div class="row">' +
+        button("back", "← Tillbaka", true) +
+        button("lock", "Lås svar") +
+        "</div>";
+      if (!guess) map.setView([57.696, 11.947], 11, { animate: false });
+      else pin(guess, "#e34231", "Du");
+      $("lock").disabled = !guess;
+      $("back").onclick = () => showScene();
+      $("lock").onclick = () => {
+        if (host) submit(id, guess);
+        else if (channel?.open) {
+          channel.send({ epoch, round, point: guess });
+          $("lock").disabled = true;
+        } else
+          $("notice").textContent = "Vänta på återanslutning och försök igen.";
+      };
+    }
+    function startPeer() {
+      if (!window.Peer) {
+        if (host) $("share").disabled = false;
+        $("notice").textContent =
+          "Multiplayer kunde inte laddas. Ladda om sidan.";
+        return;
+      }
+      const p = new Peer(host ? "gbg-" + randomId() : undefined);
+      peer = p;
+      if (host)
+        setTimeout(() => {
+          if (peer === p && !invite) {
+            p.destroy();
+            peer = null;
+            $("share").disabled = false;
+            $("status").textContent = "Kunde inte öppna rum. Försök igen.";
+          }
+        }, 15000);
+      p.on("open", () => {
+        if (host) {
+          if (invite) return;
+          invite = location.href.split("#")[0] + "#" + p.id;
+          $("share").disabled = false;
+          $("share").textContent = "Dela spellänk ↗";
+          $("status").textContent =
+            "Dela länken. Invänta kompisarna och tryck sedan på Starta spel.";
+        } else connect();
+      });
+      p.on("error", () => {
+        if (host && !invite) {
+          $("share").disabled = false;
+          $("notice").textContent = "Kunde inte öppna rum. Försök igen.";
+          p.destroy();
+          peer = null;
+        } else if (!host) retryGuest();
+      });
+      p.on("disconnected", () => {
+        if (p.destroyed) return;
+        setTimeout(() => {
+          if (!p.destroyed && p.disconnected) p.reconnect();
+        }, 1500);
+      });
+      if (host)
+        p.on("connection", (c) => {
+          c.on("error", () => c.close());
+          let pid;
+          c.on("data", (data) => {
+            if (!pid) {
+              if (
+                !/^[a-f0-9]{24}$/.test(data?.id) ||
+                typeof data.name !== "string" ||
+                (!players.has(data.id) && players.size >= 30)
+              ) {
+                c.close();
+                return;
+              }
+              pid = data.id;
+              const old = links.get(pid);
+              links.set(pid, c);
+              old?.close();
+              if (!players.has(pid))
+                players.set(pid, { name: data.name.slice(0, 18), total: 0 });
+              sync();
+            } else if (
+              links.get(pid) === c &&
+              data?.round === round &&
+              data.epoch === epoch
+            )
+              submit(pid, data.point);
+          });
+          c.on("close", () => {
+            if (links.get(pid) !== c) return;
+            links.delete(pid);
+            if (phase === "lobby") players.delete(pid);
+            sync();
+          });
+        });
+    }
+    function retryGuest() {
+      if (channel?.open) return;
+      clearTimeout(retry);
+      $("notice").textContent =
+        "Söker värden igen … Kontrollera att rummet är öppet.";
+      retry = setTimeout(connect, 2800);
+    }
+    function connect() {
+      if (!peer) {
+        $("status").textContent = "Ansluter …";
+        startPeer();
+        return;
+      }
+      if (!peer.open) {
+        retryGuest();
+        return;
+      }
+      if (channel?.open) return;
+      const c = peer.connect(room, { reliable: true });
+      channel = c;
+      clearTimeout(retry);
+      retry = setTimeout(() => {
+        if (!c.open) {
+          c.close();
+          retryGuest();
+        }
+      }, 10000);
+      c.on("open", () => {
+        if (channel !== c) {
+          c.close();
+          return;
+        }
+        clearTimeout(retry);
+        $("notice").textContent = "";
+        c.send({ id, name: nickname });
+      });
+      c.on("data", (s) => {
+        if (c === channel && s?.list) render(s);
+      });
+      c.on("close", () => {
+        if (channel === c) retryGuest();
+      });
+      c.on("error", () => {
+        if (channel === c) retryGuest();
+      });
+    }
+    async function share() {
+      if (!invite) {
+        $("notice").textContent = "";
+        $("share").disabled = true;
+        $("status").textContent = "Öppnar spelrum …";
+        startPeer();
+        return;
+      }
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: "Gôtt vilse!", url: invite });
+          return;
+        }
+        await navigator.clipboard.writeText(invite);
+        $("status").textContent = "Länken kopierad! Vänta tills alla syns här.";
+      } catch (e) {
+        if (e.name !== "AbortError") prompt("Kopiera spellänken", invite);
+      }
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) return;
+      if (joined && !host && !channel?.open) connect();
+      if (host && phase !== "lobby") sync();
+    });
+    if (window.L) home();
+    else
+      $("notice").textContent =
+        "Kartbiblioteket saknas. Kontrollera uppkopplingen och ladda om.";
+  </script>
+</html>

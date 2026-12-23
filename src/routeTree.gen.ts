@@ -12,13 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as StackRouteImport } from './routes/stack'
 import { Route as Sc2CampaignArcadeRouteImport } from './routes/sc2CampaignArcade'
+import { Route as Sc2RouteImport } from './routes/sc2'
 import { Route as NpfRouteImport } from './routes/npf'
 import { Route as GamesRouteImport } from './routes/games'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as NpfIndexRouteImport } from './routes/npf/index'
 import { Route as GamesIndexRouteImport } from './routes/games/index'
 import { Route as GalleryIndexRouteImport } from './routes/gallery/index'
+import { Route as NpfPresentationRouteImport } from './routes/npf/presentation'
 import { Route as GamesAwesomeWordRouteImport } from './routes/games/awesome-word'
 import { Route as GalleryCategoryIdRouteImport } from './routes/gallery/$categoryId'
 import { Route as DemoTanstackQueryRouteImport } from './routes/demo/tanstack-query'
@@ -39,6 +42,11 @@ const StackRoute = StackRouteImport.update({
 const Sc2CampaignArcadeRoute = Sc2CampaignArcadeRouteImport.update({
   id: '/sc2CampaignArcade',
   path: '/sc2CampaignArcade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Sc2Route = Sc2RouteImport.update({
+  id: '/sc2',
+  path: '/sc2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NpfRoute = NpfRouteImport.update({
@@ -66,6 +74,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NpfIndexRoute = NpfIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => NpfRoute,
+} as any)
 const GamesIndexRoute = GamesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -75,6 +88,11 @@ const GalleryIndexRoute = GalleryIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => GalleryRoute,
+} as any)
+const NpfPresentationRoute = NpfPresentationRouteImport.update({
+  id: '/presentation',
+  path: '/presentation',
+  getParentRoute: () => NpfRoute,
 } as any)
 const GamesAwesomeWordRoute = GamesAwesomeWordRouteImport.update({
   id: '/awesome-word',
@@ -112,7 +130,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/gallery': typeof GalleryRouteWithChildren
   '/games': typeof GamesRouteWithChildren
-  '/npf': typeof NpfRoute
+  '/npf': typeof NpfRouteWithChildren
+  '/sc2': typeof Sc2Route
   '/sc2CampaignArcade': typeof Sc2CampaignArcadeRoute
   '/stack': typeof StackRoute
   '/tools': typeof ToolsRoute
@@ -120,15 +139,17 @@ export interface FileRoutesByFullPath {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/gallery/$categoryId': typeof GalleryCategoryIdRoute
   '/games/awesome-word': typeof GamesAwesomeWordRoute
+  '/npf/presentation': typeof NpfPresentationRoute
   '/gallery/': typeof GalleryIndexRoute
   '/games/': typeof GamesIndexRoute
+  '/npf/': typeof NpfIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/npf': typeof NpfRoute
+  '/sc2': typeof Sc2Route
   '/sc2CampaignArcade': typeof Sc2CampaignArcadeRoute
   '/stack': typeof StackRoute
   '/tools': typeof ToolsRoute
@@ -136,8 +157,10 @@ export interface FileRoutesByTo {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/gallery/$categoryId': typeof GalleryCategoryIdRoute
   '/games/awesome-word': typeof GamesAwesomeWordRoute
+  '/npf/presentation': typeof NpfPresentationRoute
   '/gallery': typeof GalleryIndexRoute
   '/games': typeof GamesIndexRoute
+  '/npf': typeof NpfIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
@@ -147,7 +170,8 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/gallery': typeof GalleryRouteWithChildren
   '/games': typeof GamesRouteWithChildren
-  '/npf': typeof NpfRoute
+  '/npf': typeof NpfRouteWithChildren
+  '/sc2': typeof Sc2Route
   '/sc2CampaignArcade': typeof Sc2CampaignArcadeRoute
   '/stack': typeof StackRoute
   '/tools': typeof ToolsRoute
@@ -155,8 +179,10 @@ export interface FileRoutesById {
   '/demo/tanstack-query': typeof DemoTanstackQueryRoute
   '/gallery/$categoryId': typeof GalleryCategoryIdRoute
   '/games/awesome-word': typeof GamesAwesomeWordRoute
+  '/npf/presentation': typeof NpfPresentationRoute
   '/gallery/': typeof GalleryIndexRoute
   '/games/': typeof GamesIndexRoute
+  '/npf/': typeof NpfIndexRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
 }
@@ -168,6 +194,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/games'
     | '/npf'
+    | '/sc2'
     | '/sc2CampaignArcade'
     | '/stack'
     | '/tools'
@@ -175,15 +202,17 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/gallery/$categoryId'
     | '/games/awesome-word'
+    | '/npf/presentation'
     | '/gallery/'
     | '/games/'
+    | '/npf/'
     | '/demo/form/address'
     | '/demo/form/simple'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/npf'
+    | '/sc2'
     | '/sc2CampaignArcade'
     | '/stack'
     | '/tools'
@@ -191,8 +220,10 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/gallery/$categoryId'
     | '/games/awesome-word'
+    | '/npf/presentation'
     | '/gallery'
     | '/games'
+    | '/npf'
     | '/demo/form/address'
     | '/demo/form/simple'
   id:
@@ -202,6 +233,7 @@ export interface FileRouteTypes {
     | '/gallery'
     | '/games'
     | '/npf'
+    | '/sc2'
     | '/sc2CampaignArcade'
     | '/stack'
     | '/tools'
@@ -209,8 +241,10 @@ export interface FileRouteTypes {
     | '/demo/tanstack-query'
     | '/gallery/$categoryId'
     | '/games/awesome-word'
+    | '/npf/presentation'
     | '/gallery/'
     | '/games/'
+    | '/npf/'
     | '/demo/form/address'
     | '/demo/form/simple'
   fileRoutesById: FileRoutesById
@@ -220,7 +254,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   GalleryRoute: typeof GalleryRouteWithChildren
   GamesRoute: typeof GamesRouteWithChildren
-  NpfRoute: typeof NpfRoute
+  NpfRoute: typeof NpfRouteWithChildren
+  Sc2Route: typeof Sc2Route
   Sc2CampaignArcadeRoute: typeof Sc2CampaignArcadeRoute
   StackRoute: typeof StackRoute
   ToolsRoute: typeof ToolsRoute
@@ -251,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/sc2CampaignArcade'
       fullPath: '/sc2CampaignArcade'
       preLoaderRoute: typeof Sc2CampaignArcadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sc2': {
+      id: '/sc2'
+      path: '/sc2'
+      fullPath: '/sc2'
+      preLoaderRoute: typeof Sc2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/npf': {
@@ -288,6 +330,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/npf/': {
+      id: '/npf/'
+      path: '/'
+      fullPath: '/npf/'
+      preLoaderRoute: typeof NpfIndexRouteImport
+      parentRoute: typeof NpfRoute
+    }
     '/games/': {
       id: '/games/'
       path: '/'
@@ -301,6 +350,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/gallery/'
       preLoaderRoute: typeof GalleryIndexRouteImport
       parentRoute: typeof GalleryRoute
+    }
+    '/npf/presentation': {
+      id: '/npf/presentation'
+      path: '/presentation'
+      fullPath: '/npf/presentation'
+      preLoaderRoute: typeof NpfPresentationRouteImport
+      parentRoute: typeof NpfRoute
     }
     '/games/awesome-word': {
       id: '/games/awesome-word'
@@ -372,12 +428,25 @@ const GamesRouteChildren: GamesRouteChildren = {
 
 const GamesRouteWithChildren = GamesRoute._addFileChildren(GamesRouteChildren)
 
+interface NpfRouteChildren {
+  NpfPresentationRoute: typeof NpfPresentationRoute
+  NpfIndexRoute: typeof NpfIndexRoute
+}
+
+const NpfRouteChildren: NpfRouteChildren = {
+  NpfPresentationRoute: NpfPresentationRoute,
+  NpfIndexRoute: NpfIndexRoute,
+}
+
+const NpfRouteWithChildren = NpfRoute._addFileChildren(NpfRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   GalleryRoute: GalleryRouteWithChildren,
   GamesRoute: GamesRouteWithChildren,
-  NpfRoute: NpfRoute,
+  NpfRoute: NpfRouteWithChildren,
+  Sc2Route: Sc2Route,
   Sc2CampaignArcadeRoute: Sc2CampaignArcadeRoute,
   StackRoute: StackRoute,
   ToolsRoute: ToolsRoute,
@@ -389,3 +458,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

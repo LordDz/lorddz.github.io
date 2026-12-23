@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { requestNpfFullscreenFromNav } from "./npf/npf-fullscreen";
 import ThemeToggle from "./ThemeToggle";
 
 export default function Header() {
@@ -43,11 +42,11 @@ export default function Header() {
 						Games
 					</Link>
 					<Link
-						to="/sc2CampaignArcade"
+						to="/sc2"
 						className="nav-link"
 						activeProps={{ className: "nav-link is-active" }}
 					>
-						SC2 Arcade
+						SC2
 					</Link>
 					<Link
 						to="/gallery"
@@ -74,7 +73,6 @@ export default function Header() {
 						to="/npf"
 						className="nav-link"
 						activeProps={{ className: "nav-link is-active" }}
-						onClick={requestNpfFullscreenFromNav}
 					>
 						NPF
 					</Link>

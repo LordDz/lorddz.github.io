@@ -1,13 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-import NpfPresentation from "#/components/npf/NpfPresentation";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/npf")({
-	component: NpfPage,
-	head: () => ({
-		meta: [{ title: "NPF – LordDz" }],
-	}),
+	component: NpfLayout,
 });
 
-function NpfPage() {
-	return <NpfPresentation />;
+function NpfLayout() {
+	return <Outlet />;
 }

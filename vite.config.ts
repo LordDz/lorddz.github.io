@@ -19,6 +19,8 @@ const config = defineConfig({
 			prerender: {
 				enabled: true,
 				crawlLinks: true,
+				// These standalone apps are copied from public/, not rendered by the router.
+				filter: ({ path }) => !/^\/(?:npf\/adhd|games\/gbg)(?:\/|$)/.test(path),
 				concurrency: 8,
 				failOnError: true,
 			},
