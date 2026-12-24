@@ -2,26 +2,56 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#11384a;font:17px/1.45 system-ui,sans-serif;background:#123d52}body:before,#sky{content:"";position:fixed;inset:0;width:100%;height:100%;z-index:-2;background:linear-gradient(#0b3048,#20637b 54%,#b4d9d9 88%,#f0fcff)}#sky{background:none;z-index:-1;pointer-events:none}
 [hidden]{display:none!important}h1,h2,h3,p,h4{margin:0}button,input,textarea{font:inherit}button,a,label,summary{cursor:pointer;touch-action:manipulation}button,a,summary,label{color:inherit;font-weight:700}button,a{border:0;text-decoration:none;background:none}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #e79225;outline-offset:3px}
-.shell{max-width:620px;margin:auto;padding:max(10px,env(safe-area-inset-top)) 14px max(24px,env(safe-area-inset-bottom))}header,.row,.nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:8px}header{color:white;margin:0 0 14px}header a,header label{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff63;border-radius:28px;background:#082a4088;min-height:46px;font-size:16px}input{accent-color:#15725d;margin:0;width:19px;height:19px}#icon{font-size:21px}.playing #voiceText,.playing #voice{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}.playing header label{justify-content:center;min-width:48px;padding:6px}.playing header label:focus-within{outline:3px solid #ffc359}
+.shell{max-width:620px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 14px 4px}header,.row,.nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:8px}header{color:white;margin:0 0 14px}header a,header label{display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #ffffff63;border-radius:28px;background:#082a4088;min-height:46px;font-size:16px}input{accent-color:#15725d;margin:0;width:19px;height:19px}#icon{font-size:21px}.playing #voiceText,.playing #voice{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}.playing header label{justify-content:center;min-width:48px;padding:6px}.playing header label:focus-within{outline:3px solid #ffc359}
 main{background:#fffcf4;border-radius:26px;padding:clamp(16px,4vw,27px);box-shadow:0 7px 0 #092e443b,0 16px 34px #08283c30;overflow:hidden}h1,h2{font-weight:850;letter-spacing:-.036em;line-height:1.13;text-wrap:balance}h1{font-size:clamp(28px,6vw,40px)}h2{font-size:clamp(22px,4.6vw,30px)}#home .banner{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0;border-radius:17px;overflow:hidden}.banner div{aspect-ratio:1;background-size:400% 400%;background-image:url(assets/fragor-1.webp)}.banner div:nth-child(2){background-image:url(assets/fragor-2.webp);background-position:66.6667% 33.3333%}.banner div:last-child{background-image:url(assets/fragor-3.webp);background-position:33.3333% 0}
 fieldset{border:none;margin:14px 0;padding:0;min-width:0}legend{padding:0 0 6px;font-weight:760}.choices,#options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.choices label,#options button,.small{border:1.5px solid #b5cfd1;display:flex;gap:6px;align-items:center;justify-content:center;border-radius:14px;min-height:49px;background:white;padding:8px 4px;font-size:clamp(15px,3.8vw,17px);box-shadow:0 3px #dce8e7;transition:background .16s,transform .16s}.choices label:has(:checked),#options button[aria-pressed=true]{background:#d7efe5;border-color:#147058;color:#104e41;box-shadow:0 3px #147058}.choices label:has(:disabled){opacity:.42;cursor:default}.choices input{width:16px;height:16px;flex-shrink:0}.hint,.muted,.guidance-note,.summary-note{font-size:15px;color:#49636b;margin:10px 0}.primary{background:#ae322e;color:#fff;border-radius:16px;width:100%;padding:14px;font-size:19px;box-shadow:0 4px #7f2725;margin:6px 0}button:active{transform:translateY(2px)}.row,.nav{font-size:15px;color:#295c64}.nav button,.row button{min-height:44px;padding:5px 0}.nav{margin-top:8px}.track{height:7px;border-radius:10px;background:#d6e5e3;margin:0 0 15px;overflow:hidden}#bar{height:100%;background:#167764;transition:width .34s}#helpBtn{flex:none;border-radius:50%;background:#fce7d7;padding:0;width:44px;height:44px;font-size:22px}#help p{margin:12px 0}.art{width:min(100%,260px,29svh);aspect-ratio:1;margin:14px auto;border-radius:20px;background-repeat:no-repeat;box-shadow:0 3px 9px #0f394324}#options{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#options button{min-height:51px;font-size:clamp(16px,4vw,19px)}.small{padding:10px 14px;margin:10px auto}#sound,#memory{background:#e8f2ef;padding:12px;border-radius:14px;margin:14px 0}#digits,#guess{font:bold 32px monospace;letter-spacing:.2em;text-align:center;width:100%;padding:10px;border-radius:10px;border:1px solid #96b1b2;color:#12394a}#digits{border:0}#sound p{margin:6px 0}#quiz{padding-top:8px;padding-bottom:8px}.guidance-item,.summary-section,.resultbox{border-top:1px solid #cadad9;padding:14px 0}h3,h4{margin:8px 0}#results h2{margin-bottom:16px}#results p{margin:8px 0}ul{padding-left:20px}li{margin:8px 0}textarea{width:100%;padding:10px;border-radius:10px}footer{background:#fffcf4;padding:18px;margin-top:18px;border-radius:20px;font-size:15px}footer a{text-decoration:underline;color:#8f302e}#notice{background:#fff4d2;border-radius:12px;margin:8px 0;padding:8px}#notice:empty{display:none}
 @media(max-width:370px){.shell{padding-inline:8px}main{padding-inline:12px}.choices label{font-size:14px;gap:3px}.choices input{width:13px;height:13px}}@media(max-height:740px){.art{width:min(23svh,200px);margin:10px auto}#options button{min-height:46px}header{margin-bottom:8px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Compact question view: the same navigation stays above every step. */
+header{margin-bottom:8px;min-height:48px}
+header #prev{background:#082a4088;color:white;border:1px solid #ffffff63;border-radius:26px;min-width:48px;min-height:48px;padding:0;font-size:25px;line-height:1;display:grid;place-items:center}
+.header-spacer{flex:1}
+header label:has(#voice:checked){background:#b4eddb;border-color:#a2e3ca;color:#103d39;box-shadow:0 2px 0 #092e4444}
+header label:has(#voice:not(:checked)){background:#41576b;border-color:#a9bcc8;color:#fff;box-shadow:0 2px 0 #092e4444}
+.playing header label{min-width:48px;min-height:48px;margin-right:2px}
+#count{min-width:54px;padding:0 2px;text-align:right;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.track{margin:0 2px 10px;height:7px;background:#d6e5e3a8}
+#quiz{padding-top:16px;padding-bottom:4px}
+#stage h2{color:#11384a;text-wrap:pretty;letter-spacing:-.035em;font-size:clamp(22px,5.9vw,30px)}
+.art-frame{position:relative;width:100%;aspect-ratio:16/9;max-height:232px;margin:12px 0 10px;overflow:hidden;border-radius:18px;background:#dae5df;isolation:isolate}
+.art-frame .art{position:absolute;width:100%;height:auto;aspect-ratio:1;top:50%;left:0;transform:translateY(-46%);margin:0;border-radius:0;box-shadow:none;background-repeat:no-repeat}
+#helpBtn{position:absolute;top:9px;right:9px;z-index:1;background:#101315;color:#fff;border:1px solid #fff4;box-shadow:0 2px 10px #0005;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:22px}
+#helpBtn[aria-expanded=true]{outline:2px solid #f9f8ef;outline-offset:2px}
+#help{padding:2px 12px 8px;background:#e8f2ef;border-radius:12px;margin:0 0 10px}
+#options{gap:9px;padding-bottom:2px}
+#options button{--btn-bg:#f2f4f4;--btn-edge:#b2c2c6;--btn-text:#173b48;background:var(--btn-bg);border:1.5px solid var(--btn-edge);color:var(--btn-text);box-shadow:0 2px 0 var(--btn-edge);min-height:59px;font-size:clamp(16px,4.2vw,20px);padding:10px 5px}
+#options button:nth-child(1){--btn-bg:#e1effc;--btn-edge:#a5c5df;--btn-text:#204365}
+#options button:nth-child(2){--btn-bg:#d9efe8;--btn-edge:#9bc8b9;--btn-text:#174f45}
+#options button:nth-child(3){--btn-bg:#fff0c8;--btn-edge:#e0c58a;--btn-text:#60430d}
+#options button:nth-child(4){--btn-bg:#eee3fc;--btn-edge:#cbb3e4;--btn-text:#503574}
+#options button:nth-child(5){--btn-bg:#ffe1d2;--btn-edge:#e2af97;--btn-text:#753f32}
+#options button[data-unknown=true]{--btn-bg:#e7edf0;--btn-edge:#b3c1c9;--btn-text:#354f5b}
+#options button[aria-pressed=true]{border-color:var(--btn-text);box-shadow:0 0 0 2px var(--btn-text) inset,0 2px var(--btn-edge)}
+#options button:active{transform:translateY(1px)}
+#memory,#recall{margin-bottom:4px}
+@media(min-width:650px){.art-frame{aspect-ratio:2.35/1}}
+@media(max-height:700px){#quiz{padding-top:12px}#stage h2{font-size:clamp(21px,5.6vw,27px)}.art-frame{margin:9px 0;aspect-ratio:1.95/1}#options button{min-height:55px}.track{margin-bottom:7px}}
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><div class="shell">
-<header><a href="/npf/" aria-label="Hem till NPF">← Hem</a><label title="Berättarröst"><span id="voiceText">Berättarröst</span><input id="voice" type="checkbox" aria-label="Berättarröst"><span id="icon" aria-hidden="true">🔇</span></label></header><p id="notice" role="status"></p>
+<header><a id="homeLink" href="/npf/" aria-label="Hem till NPF">← Hem</a><button id="prev" type="button" aria-label="Föregående fråga" title="Föregående fråga" hidden>←</button><span class="header-spacer"></span><label title="Berättarröst"><span id="voiceText">Berättarröst</span><input id="voice" type="checkbox" aria-label="Berättarröst"><span id="icon" aria-hidden="true">🔇</span></label><strong id="count" hidden aria-label="Fråga"></strong></header><div class="track" id="progress" role="progressbar" aria-label="Framsteg" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="bar"></div></div><p id="notice" role="status"></p>
 <main id="home"><h1>Såattee, jag hörde att du är lite trött? 🤔</h1><div class="banner" aria-hidden="true"><div></div><div></div><div></div></div>
 <fieldset><legend>Vad vill du svara på?</legend><div class="choices"><label><input type="radio" name="topic" value="a">ADHD</label><label><input type="radio" name="topic" value="b">Autism</label><label><input type="radio" name="topic" value="both" checked>Båda</label></div></fieldset>
 <fieldset><legend>Hur många frågor?</legend><div class="choices"><label><input type="radio" name="size" value="10" checked>10</label><label><input type="radio" name="size" value="20">20</label><label><input id="long" type="radio" name="size" value="52">Alla (52)</label></div></fieldset>
-<p class="hint">Tänk på hur du vanligtvis fungerat de senaste sex månaderna. Du får hoppa över frågor. Det finns inga rätt eller fel.</p>
+<p class="hint">Tänk på hur du vanligtvis fungerat de senaste sex månaderna. Välj ”Vet inte” om du är osäker eller vill gå vidare. Det finns inga rätt eller fel.</p>
 <p class="hint" id="extras">Två frivilliga ljudprov och en liten minneslek ingår. Börja gärna med låg volym.</p>
 <button class="primary" id="start">Starta quizet →</button><button class="small" hidden id="resume">Fortsätt där du var</button><p class="hint">Frågorna är till för reflektion och ger ingen diagnos.</p></main>
-<main id="quiz" hidden><div class="row"><button id="menu">Till starten</button><strong id="count"></strong></div><div class="track"><div id="bar"></div></div>
-<div id="stage"><div class="heading"><h2 id="qtitle" tabindex="-1"></h2><button id="helpBtn" aria-label="Förklara frågan" aria-expanded="false" aria-controls="help">⁉️</button></div><div id="help" hidden></div>
-<div class="art" id="quizArt" aria-hidden="true"></div>
+<main id="quiz" hidden>
+<div id="stage"><h2 id="qtitle" tabindex="-1"></h2>
+<div class="art-frame" id="artFrame"><div class="art" id="quizArt" aria-hidden="true"></div><button id="helpBtn" type="button" aria-label="Förklara frågan" aria-expanded="false" aria-controls="help">⁉️</button></div><div id="help" hidden></div>
 <div id="sound" hidden><p id="passage">På bryggan låg en ensam vante. När färjan lade till klev en räv av med en vante på vänster tass. Han tittade på den andra och sa: ”Jaså, du tog en tidigare båt.”</p><button class="small" id="listen"></button><p class="hint" id="audioStatus" role="status"></p></div>
-<div id="memory" hidden><div id="digits"></div><button id="ready" class="primary">Jag är redo →</button></div>
-<form id="recall" hidden><label for="guess">Skriv de fem siffrorna i ordning</label><input id="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required><button class="primary">Visa mina svar</button></form>
-<div id="options"></div></div><div class="nav"><button id="prev">← Föregående</button><button id="next">Nästa →</button></div></main>
+<div id="memory" hidden><div id="digits"></div><button id="ready" class="primary">Jag är redo →</button><button type="button" id="skipMemory" class="small">Hoppa över minnesleken</button></div>
+<form id="recall" hidden><label for="guess">Skriv de fem siffrorna i ordning</label><input id="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required><button class="primary">Visa mina svar</button><button type="button" id="skipRecall" class="small">Vet inte</button></form>
+<div id="options"></div></div></main>
 <main id="results" hidden><div class="panel"><button class="backlink" id="resultHome">← Ändra svar</button><div class="hero" style="padding:25px 0 12px"><h2>Dina svar</h2><p class="lead">Tack för att du tog dig tid! Här kommer en liten sammanfattning av hur du svarade.</p></div><section class="guidance-panel" aria-labelledby="guidanceTitle"><h3 id="guidanceTitle">Så, vad fick vi fram? 🤔</h3><div id="guidanceList"></div><p class="guidance-note">En liten brasklapp: det här är ett egenformulerat frågeformulär, inte ett validerat test. Det kan varken fastställa eller utesluta ADHD eller autism. Om svårigheter är nya eller har blivit tydligt värre är det bra att prata med vårdcentralen, oavsett svaren här.</p></section><p id="memoryResult" hidden></p><section class="summary-panel" aria-labelledby="summaryTitle"><h3 id="summaryTitle">Sammanfattning</h3><p id="answeredSummary" class="muted"></p><div id="summaryList"></div><p class="summary-note">Detta återger dina egna svar. Ingen diagnostisk poäng eller sannolikhet räknas fram.</p></section><div id="resultList"></div><label for="notes"><h3 style="margin-top:24px">Egna tankar</h3></label><textarea id="notes" rows="4" placeholder="Vad känner du igen? Vad fungerar bra? Vad skulle kunna underlätta?"></textarea><div class="actions" style="margin:20px 0"><button class="primary" id="restart">Rensa svar och börja om</button></div></div></main>
 <footer class="foot" id="reading" hidden><p><strong>Vidare läsning:</strong> <a href="https://kunskapsstodforvardgivare.se/download/18.51f49f9317c1158e1c254a49/1748427283456/ASRS-Screening_vuxen-ADHD.pdf">ASRS v1.1 (ADHD)</a> · <a href="https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adult/">AQ-10 (autism)</a> · <a href="https://www.nice.org.uk/guidance/cg142/chapter/Recommendations">NICE riktlinjer</a>. Frågorna här är egenformulerade och inte validerade screeningfrågor.</p></footer>
 </div><script>
@@ -118,7 +148,7 @@ const presets={
  b:[15,18,21,26,19,28,30,22,24,34,16,17,20,23,25,27,29,31,32,33],
  both:[0,15,10,2,18,21,5,26,30,11,1,7,8,19,22,34,35,36,41,43]
 };
-let all=[],sections=[],answers={},index=0,mode="home",phase="",code="",attempt="",topic="",busy=false,timer,clip,utterance,serial=0;
+let all=[],sections=[],answers={},index=0,mode="home",phase="",code="",attempt="",topic="",memoryReady=false,busy=false,timer,clip,utterance,serial=0;
 const synth=window.speechSynthesis;
 function hush(){serial++;if(utterance)synth?.cancel();utterance=null}
 function silence(){if(clip){clip.pause();clip.onended=null;clip.onerror=null;clip=null}$("listen").textContent=all[index]?.id===2?"▶ Lyssna på sorlet":"▶ Lyssna på klockan"}
@@ -136,7 +166,7 @@ function speak(str){
 }
 function narration(){return !$("help").hidden?explanationFor(all[index]):$("qtitle").textContent+(phase==="remember"?" "+code.split("").join(", "):"")}
 $("voice").onchange=()=>{const enabled=$("voice").checked;$("icon").textContent=enabled?"🗣️":"🔇";$("notice").textContent="";hush();if(enabled&&mode==="quiz"){silence();speak(narration())}else if(enabled&&!synth)$("notice").textContent="Den här webbläsaren saknar uppläsning."};
-function show(id){stop();mode=id;for(const k of ["home","quiz","results"])$(k).hidden=k!==id;document.body.classList.toggle("playing",id==="quiz");$("reading").hidden=id!=="results";window.scrollTo(0,0)}
+function show(id){stop();mode=id;for(const k of ["home","quiz","results"])$(k).hidden=k!==id;const playing=id==="quiz";document.body.classList.toggle("playing",playing);$("homeLink").hidden=playing;$("prev").hidden=!playing;$("progress").hidden=!playing;$("count").hidden=!playing;$("reading").hidden=id!=="results";window.scrollTo(0,0)}
 function settings(){
  const t=radio("topic");$("long").disabled=t!=="both";if($("long").disabled&&$("long").checked)document.querySelector('[name=size][value="10"]').checked=true;
  $("extras").textContent=(t==="both"?"Två frivilliga ljudprov": "Ett frivilligt ljudprov")+(t==="b"?"":" och en liten minneslek")+" ingår. Börja gärna med låg volym."
@@ -145,29 +175,29 @@ document.querySelectorAll('[name=topic]').forEach(x=>x.onchange=settings);settin
 function home(){show("home");$("resume").hidden=!all.length;$("start").textContent=all.length?"Starta ny omgång →":"Starta quizet →"}
 $("start").onclick=()=>{
  if(all.length&&!confirm("Starta om och rensa dina tidigare svar?"))return;
- topic=radio("topic");const n=Number(radio("size"));answers={};attempt="";$("notes").value="";
+ topic=radio("topic");const n=Number(radio("size"));answers={};attempt="";memoryReady=false;$("notes").value="";
  all=n===52?bank.slice():presets[topic].slice(0,n).map(id=>bank[id]);
  sections=[...new Set(all.map(q=>q.section))];code=topic==="b"?"":String(10000+Math.floor(Math.random()*90000));openQ(0)
 };
 $("resume").onclick=()=>openQ(index,phase);
-$("menu").onclick=home;
+
 function openQ(n,step="question"){
  index=n;phase=step;show("quiz");
  const q=all[n],normal=step==="question",remember=step==="remember",recall=step==="recall";
- $("count").textContent="Fråga "+(n+1)+" av "+all.length;$("bar").style.width=(n+1)/all.length*100+"%";
+ const percent=Math.round((n+1)/all.length*100);$("count").textContent=(n+1)+"/"+all.length;$("count").setAttribute("aria-label","Fråga "+(n+1)+" av "+all.length);$("bar").style.width=percent+"%";$("progress").setAttribute("aria-valuenow",percent);
  $("qtitle").textContent=remember?"Lägg det här numret på minnet. Jag frågar efter det på slutet.":recall?"Kommer du ihåg numret från fråga tre?":q.q;
  $("helpBtn").hidden=!normal;$("helpBtn").setAttribute("aria-expanded","false");$("help").hidden=true;$("help").replaceChildren();
- setQuestionArt(normal?q.id:11);$("quizArt").className="art";$("quizArt").hidden=!normal;
+ setQuestionArt(normal?q.id:11);$("quizArt").className="art";$("artFrame").hidden=!normal;
  $("sound").hidden=!normal||![2,26].includes(q.id);$("passage").hidden=q.id!==2;$("audioStatus").textContent="";
  $("memory").hidden=!remember;$("digits").textContent=remember?code:"";$("recall").hidden=!recall;$("guess").value=attempt;
  $("options").replaceChildren();$("options").hidden=!normal;
  if(normal)q.options.forEach(value=>{
- const b=document.createElement("button");b.textContent=value;b.setAttribute("aria-pressed",answers[q.id]===value);
+ const b=document.createElement("button");b.textContent=value;b.dataset.unknown=String(value.startsWith("Vet inte"));b.setAttribute("aria-pressed",answers[q.id]===value);
  b.onclick=()=>{if(busy)return;stop();busy=true;answers[q.id]=value;
  for(const x of $("options").children)x.setAttribute("aria-pressed",x===b);
  timer=setTimeout(()=>{busy=false;forward()},220)};$("options").append(b)
  });
- $("prev").disabled=n===0;$("next").textContent=remember?"Hoppa över":recall?"Hoppa över":n===all.length-1&&!code?"Visa svar →":answers[q.id]?"Nästa →":"Hoppa över →";
+ $("prev").setAttribute("aria-label",n===0?"Till quizets start":"Föregående fråga");$("prev").title=n===0?"Till quizets start":"Föregående fråga";
  $("qtitle").focus({preventScroll:true});if(!matchMedia("(prefers-reduced-motion: reduce)").matches)$("stage").animate?.([{opacity:.45,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:210});speak(narration())
 }
 function forward(){
@@ -175,11 +205,12 @@ function forward(){
  if(phase==="remember"){code="";openQ(index);return}
  if(phase==="recall"){attempt="";result();return}
  if(index===all.length-1){if(code)openQ(index,"recall");else result();return}
- openQ(index+1,index===1&&code?"remember":"question")
+ openQ(index+1,index===1&&code&&!memoryReady?"remember":"question")
 }
-$("ready").onclick=()=>openQ(index);
-$("next").onclick=forward;
-$("prev").onclick=()=>{if(phase==="recall")openQ(index);else if(index>0)openQ(index-1)};
+$("ready").onclick=()=>{memoryReady=true;openQ(index)};
+$("skipMemory").onclick=()=>{code="";memoryReady=true;openQ(index)};
+$("skipRecall").onclick=()=>{attempt="";result()};
+$("prev").onclick=()=>{if(phase==="recall")openQ(index);else if(index>0)openQ(index-1);else home()};
 $("guess").oninput=()=>{$("guess").value=$("guess").value.replace(/\D/g,"").slice(0,5)};
 $("recall").onsubmit=e=>{e.preventDefault();attempt=$("guess").value;result()};
 $("helpBtn").onclick=()=>{
