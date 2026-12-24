@@ -16,7 +16,7 @@ function NpfHub() {
 					NPF
 				</h1>
 				<p className="mb-0 max-w-3xl text-base text-[var(--sea-ink-soft)] sm:text-lg">
-					Presentation och frågeformulär.
+					Presentation, quiz och utskrifter.
 				</p>
 			</section>
 
@@ -49,19 +49,35 @@ function NpfHub() {
 					<div className="relative aspect-[16/10] overflow-hidden bg-[var(--surface-strong)]">
 						<div className="absolute inset-0 flex items-center justify-center bg-[linear-gradient(135deg,#3b6b61_0%,#729a8a_50%,#b6d2c8_100%)]">
 							<span className="text-5xl font-bold tracking-widest text-white/90">
-								ADHD
+								Quiz
 							</span>
 						</div>
 					</div>
 					<div className="px-5 py-4">
 						<h2 className="m-0 text-xl font-bold text-[var(--sea-ink)] group-hover:text-[var(--lagoon)]">
-							ADHD
+							Quiz
 						</h2>
 						<p className="mt-1 mb-0 text-sm text-[var(--sea-ink-soft)]">
-							Frågeformulär om uppmärksamhet, autism och vardag.
+							Välj ADHD, autism eller båda. Prova 10 frågor eller kör en längre
+							omgång.
 						</p>
 					</div>
 				</a>
+				{(["kortversion", "langversion"] as const).map((file, i) => (
+					<a
+						key={file}
+						href={`${import.meta.env.BASE_URL}npf/adhd/assets/${file}.pdf`}
+						className="group island-shell rise-in block rounded-[1.5rem] p-5 no-underline transition hover:shadow-lg"
+					>
+						<p className="island-kicker mb-2">PDF · A4</p>
+						<h2 className="m-0 text-xl font-bold text-[var(--sea-ink)] group-hover:text-[var(--lagoon)]">
+							Skriv ut {i === 0 ? 20 : 52} frågor
+						</h2>
+						<p className="mt-1 mb-0 text-sm text-[var(--sea-ink-soft)]">
+							ADHD och autism · Öppna PDF
+						</p>
+					</a>
+				))}
 			</section>
 		</main>
 	);
