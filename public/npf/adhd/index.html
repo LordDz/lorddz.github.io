@@ -74,6 +74,11 @@ body.result-mode:before{background:linear-gradient(#0b3048,#20637b 70%,#80b3b8)}
 body.result-mode #sky{visibility:hidden}
 #celebration{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
 @media(prefers-reduced-motion:reduce){#quiz,#options button{transition:none!important}}
+
+#recall label{display:block}
+#guess{display:block;height:64px;min-height:64px;margin:12px 0 8px;padding:12px 14px;line-height:1.2;background:#fff}
+#artFrame .art.custom-art{width:100%;height:100%;aspect-ratio:auto;top:0;transform:none;background-size:cover!important;background-position:center!important}
+#results .hero .reaction-note{font-size:13px;margin:8px 0;color:#49636b}
 </style></head>
 <body><canvas id="sky" aria-hidden="true"></canvas><canvas id="celebration" hidden aria-hidden="true"></canvas><div class="shell">
 <header><a id="homeLink" href="/npf/" aria-label="Hem till NPF">← Hem</a><button id="prev" type="button" aria-label="Föregående fråga" title="Föregående fråga" hidden>←</button><span class="header-spacer"></span><label title="Berättarröst"><span id="voiceText">Berättarröst</span><input id="voice" type="checkbox" aria-label="Berättarröst"><span id="icon" aria-hidden="true">🔇</span></label><strong id="count" hidden aria-label="Fråga"></strong></header><div class="track" id="progress" role="progressbar" aria-label="Framsteg" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><div id="bar"></div></div><p id="notice" role="status"></p>
@@ -81,7 +86,7 @@ body.result-mode #sky{visibility:hidden}
 <fieldset><legend>Vad vill du svara på?</legend><div class="choices"><label><input type="radio" name="topic" value="a">ADHD</label><label><input type="radio" name="topic" value="b">Autism</label><label><input type="radio" name="topic" value="both" checked>Båda</label></div></fieldset>
 <fieldset><legend>Hur många frågor?</legend><div class="choices"><label><input type="radio" name="size" value="10" checked>10</label><label><input type="radio" name="size" value="20">20</label><label><input id="long" type="radio" name="size" value="52">Alla (52)</label></div></fieldset>
 <p class="hint">Tänk på hur du vanligtvis fungerat de senaste sex månaderna. Välj ”Vet inte” om du är osäker eller vill gå vidare. Det finns inga rätt eller fel.</p>
-<p class="hint" id="extras">Två frivilliga ljudprov och en liten minneslek ingår. Börja gärna med låg volym.</p>
+<p class="hint" id="extras">Två frivilliga ljudprov och en liten minneslek ingår. Ljudet kan starta automatiskt. Börja gärna med låg volym.</p>
 <button class="primary" id="start">Starta quizet →</button><button class="small" hidden id="resume">Fortsätt där du var</button></main>
 <main id="quiz" hidden>
 <div id="stage"><h2 id="qtitle" tabindex="-1"></h2>
@@ -90,7 +95,7 @@ body.result-mode #sky{visibility:hidden}
 <div id="memory" hidden><div id="digits"></div><button id="ready" class="primary">Jag är redo →</button><button type="button" id="skipMemory" class="small">Hoppa över minnesleken</button></div>
 <form id="recall" hidden><label for="guess">Skriv de fem siffrorna i ordning</label><input id="guess" type="text" inputmode="numeric" autocomplete="off" maxlength="5" pattern="[0-9]{5}" required><button class="primary">Visa mina svar</button><button type="button" id="skipRecall" class="small">Vet inte</button></form>
 <div id="options"></div></div></main>
-<main id="results" hidden><div class="panel"><div class="hero" style="padding:25px 0 12px"><h2>Dina svar</h2><p class="lead">Tack för att du tog dig tid! Här kommer en liten sammanfattning av hur du svarade.</p></div><section class="guidance-panel" aria-labelledby="guidanceTitle"><h3 id="guidanceTitle">Så, vad fick vi fram? 🤔</h3><div id="guidanceList"></div><p class="guidance-note">En liten brasklapp: det här är ett egenformulerat frågeformulär, inte ett validerat test. Det kan varken fastställa eller utesluta ADHD eller autism. Om svårigheter är nya eller har blivit tydligt värre är det bra att prata med vårdcentralen, oavsett svaren här.</p></section><p id="memoryResult" hidden></p><section class="summary-panel" aria-labelledby="summaryTitle"><h3 id="summaryTitle">Sammanfattning</h3><p id="answeredSummary" class="muted"></p><div id="summaryList"></div><p class="summary-note">Detta återger dina egna svar. Ingen diagnostisk poäng eller sannolikhet räknas fram.</p></section><div id="resultList"></div><div class="actions" style="margin:20px 0"><button class="primary" id="restart">Rensa svar och börja om</button></div></div></main>
+<main id="results" hidden><div class="panel"><div class="hero" style="padding:25px 0 12px"><h2>Dina svar</h2><p class="lead">Tack för att du tog dig tid! Här kommer en liten sammanfattning av hur du svarade.</p><p class="reaction-note">En reaktion på hur du svarade, inte ett besked om en diagnos.</p></div><section class="guidance-panel" aria-labelledby="guidanceTitle"><h3 id="guidanceTitle">Så, vad fick vi fram? 🤔</h3><div id="guidanceList"></div><p class="guidance-note">En liten brasklapp: det här är ett egenformulerat frågeformulär, inte ett validerat test. Det kan varken fastställa eller utesluta ADHD eller autism. Om svårigheter är nya eller har blivit tydligt värre är det bra att prata med vårdcentralen, oavsett svaren här.</p></section><p id="memoryResult" hidden></p><section class="summary-panel" aria-labelledby="summaryTitle"><h3 id="summaryTitle">Sammanfattning</h3><p id="answeredSummary" class="muted"></p><div id="summaryList"></div><p class="summary-note">Detta återger dina egna svar. Ingen diagnostisk poäng eller sannolikhet räknas fram.</p></section><div id="resultList"></div><div class="actions" style="margin:20px 0"><button class="primary" id="restart">Rensa svar och börja om</button></div></div></main>
 <footer class="foot" id="reading" hidden><p><strong>Vidare läsning:</strong> <a href="https://kunskapsstodforvardgivare.se/download/18.51f49f9317c1158e1c254a49/1748427283456/ASRS-Screening_vuxen-ADHD.pdf">ASRS v1.1 (ADHD)</a> · <a href="https://www.autismresearchcentre.com/tests/autism-spectrum-quotient-10-items-aq-10-adult/">AQ-10 (autism)</a> · <a href="https://www.nice.org.uk/guidance/cg142/chapter/Recommendations">NICE riktlinjer</a>. Frågorna här är egenformulerade och inte validerade screeningfrågor.</p></footer>
 </div><script>
 const fullGroups=[
@@ -174,6 +179,9 @@ function setQuestionArt(id){
  art.style.backgroundImage="url('assets/fragor-"+(sheet+1)+".webp')";
  art.style.backgroundSize=(size*100)+"% "+(size*100)+"%";
  art.style.backgroundPosition=((n%size)/(size-1)*100)+"% "+(Math.floor(n/size)/(size-1)*100)+"%";
+ if(id===5){
+ art.classList.add("custom-art");art.style.backgroundImage="url('/npf/adhd/assets/unfinished-projects.webp')";
+ }
  art.setAttribute("aria-hidden","true");art.removeAttribute("role");art.removeAttribute("aria-label");
 }
 
@@ -186,20 +194,44 @@ const presets={
  b:[15,18,21,26,19,28,30,22,24,34,16,17,20,23,25,27,29,31,32,33],
  both:[0,15,10,2,18,21,5,26,30,11,1,7,8,19,22,34,35,36,41,43]
 };
-let all=[],sections=[],answers={},index=0,mode="home",phase="",code="",attempt="",topic="",memoryReady=false,busy=false,timer,clip,utterance,serial=0,cardAnim,updateWinter=()=>{},celebrationFrame=0;
+let all=[],sections=[],answers={},index=0,mode="home",phase="",code="",attempt="",topic="",memoryReady=false,busy=false,timer,clip,utterance,serial=0,cardAnim,updateWinter=()=>{},celebrationFrame=0,pendingSound=null;
+const soundFiles={2:{file:"sorl",label:"▶ Lyssna på sorlet"},26:{file:"tick",label:"▶ Lyssna på klockan"}};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const synth=window.speechSynthesis;
 function hush(){serial++;if(utterance)synth?.cancel();utterance=null}
-function silence(){if(clip){clip.pause();clip.onended=null;clip.onerror=null;clip=null}$("listen").textContent=all[index]?.id===2?"▶ Lyssna på sorlet":"▶ Lyssna på klockan"}
+function silence(){if(clip){clip.pause();clip.onended=null;clip.onerror=null;clip=null}$("listen").textContent=soundFiles[all[index]?.id]?.label||"▶ Spela ljudet"}
+function discardPending(){if(pendingSound){pendingSound.audio.pause();pendingSound=null}}
+function prepareSound(id){
+ if(!soundFiles[id]||document.hidden)return null;
+ const audio=new Audio("/npf/adhd/assets/"+soundFiles[id].file+".mp3");
+ const prepared={id,audio};
+ // Invoke play directly in the navigation click, before the fade's timer.
+ try{prepared.outcome=Promise.resolve(audio.play()).then(()=>({ok:true}),error=>({ok:false,error}))}
+ catch(error){prepared.outcome=Promise.resolve({ok:false,error})}
+ return prepared;
+}
+function startSound(prepared,automatic){
+ if(!prepared)return;
+ const a=clip=prepared.audio;$("audioStatus").textContent="";$("listen").textContent="Startar ljudet…";
+ const failed=error=>{if(clip!==a)return;silence();$("audioStatus").textContent=automatic&&error?.name==="NotAllowedError"?"Tryck på knappen för att starta ljudet.":"Ljudet gick inte att spela. Det går bra att svara ändå."};
+ a.onended=()=>{if(clip===a)silence()};a.onerror=()=>failed(a.error);
+ prepared.outcome.then(outcome=>{
+  if(clip!==a)return;
+  if(!outcome.ok){failed(outcome.error);return}
+  if(a.ended||a.paused){silence();return}
+  $("listen").textContent="■ Stoppa ljudet";
+ });
+}
 
 function lockCard(value){
  busy=value;$("quiz").classList.toggle("swapping",value);$("quiz").inert=value;$("prev").disabled=value;
  for(const b of $("quiz").querySelectorAll("button"))b.disabled=value;
 }
-function stop(){clearTimeout(timer);cardAnim?.cancel();cardAnim=null;lockCard(false);silence();hush();$("notice").textContent=""}
-function transitionTo(fn,button){
+function stop(){clearTimeout(timer);cardAnim?.cancel();cardAnim=null;lockCard(false);discardPending();silence();hush();$("notice").textContent=""}
+function transitionTo(fn,button,nextSoundId){
  if(busy)return;
- silence();hush();$("notice").textContent="";
+ silence();hush();discardPending();$("notice").textContent="";
+ pendingSound=prepareSound(nextSoundId);
  if(button)button.classList.add("confirmed");
  lockCard(true);
  if(reduced.matches){lockCard(false);fn();return}
@@ -259,7 +291,7 @@ $("voice").onchange=()=>{const enabled=$("voice").checked;$("icon").textContent=
 function show(id){stop();mode=id;document.body.classList.toggle("result-mode",id==="results");if(id!=="results")stopCelebration();updateWinter();for(const k of ["home","quiz","results"])$(k).hidden=k!==id;const playing=id==="quiz";document.body.classList.toggle("playing",playing);$("homeLink").hidden=playing;$("prev").hidden=!playing;$("progress").hidden=!playing;$("count").hidden=!playing;$("reading").hidden=id!=="results";window.scrollTo(0,0)}
 function settings(){
  const t=radio("topic");$("long").disabled=t!=="both";if($("long").disabled&&$("long").checked)document.querySelector('[name=size][value="10"]').checked=true;
- $("extras").textContent=(t==="both"?"Två frivilliga ljudprov": "Ett frivilligt ljudprov")+(t==="b"?"":" och en liten minneslek")+" ingår. Börja gärna med låg volym."
+ $("extras").textContent=(t==="both"?"Två frivilliga ljudprov": "Ett frivilligt ljudprov")+(t==="b"?"":" och en liten minneslek")+" ingår. Ljudet kan starta automatiskt. Börja gärna med låg volym."
 }
 document.querySelectorAll('[name=topic]').forEach(x=>x.onchange=settings);settings();
 function home(){show("home");$("resume").hidden=!all.length;$("start").textContent=all.length?"Starta ny omgång →":"Starta quizet →"}
@@ -272,13 +304,14 @@ $("start").onclick=()=>{
 $("resume").onclick=()=>openQ(index,phase);
 
 function openQ(n,step="question"){
- index=n;phase=step;show("quiz");
  const q=all[n],normal=step==="question",remember=step==="remember",recall=step==="recall";
+ const prepared=normal&&pendingSound?.id===q.id?pendingSound:null;if(prepared)pendingSound=null;
+ index=n;phase=step;show("quiz");
  const percent=Math.round((n+1)/all.length*100);$("count").textContent=(n+1)+"/"+all.length;$("count").setAttribute("aria-label","Fråga "+(n+1)+" av "+all.length);$("bar").style.width=percent+"%";$("progress").setAttribute("aria-valuenow",percent);
  $("qtitle").textContent=remember?"Lägg det här numret på minnet. Jag frågar efter det på slutet.":recall?"Kommer du ihåg numret från fråga tre?":q.q;
  $("helpBtn").hidden=!normal;$("helpBtn").setAttribute("aria-expanded","false");$("help").hidden=true;$("help").replaceChildren();
- setQuestionArt(normal?q.id:11);$("quizArt").className="art";$("artFrame").hidden=!normal;
- $("sound").hidden=!normal||![2,26].includes(q.id);$("passage").hidden=q.id!==2;$("audioStatus").textContent="";
+ setQuestionArt(normal?q.id:11);$("artFrame").hidden=!normal;
+ $("sound").hidden=!normal||!soundFiles[q.id];$("passage").hidden=q.id!==2;$("audioStatus").textContent="";
  $("memory").hidden=!remember;$("digits").textContent=remember?code:"";$("recall").hidden=!recall;$("guess").value=attempt;
  $("options").replaceChildren();$("options").hidden=!normal;
  if(normal)q.options.forEach(value=>{
@@ -286,10 +319,10 @@ function openQ(n,step="question"){
  b.type="button";makeTactile(b);
  b.onclick=()=>{if(busy)return;answers[q.id]=value;
  for(const x of $("options").children)x.setAttribute("aria-pressed",x===b);
- transitionTo(forward,b)};$("options").append(b)
+ transitionTo(forward,b,index===1&&code&&!memoryReady?undefined:all[index+1]?.id)};$("options").append(b)
  });
  $("prev").setAttribute("aria-label",n===0?"Till quizets start":"Föregående fråga");$("prev").title=n===0?"Till quizets start":"Föregående fråga";
- if(reduced.matches)$("qtitle").focus({preventScroll:true});else enterCard();speak(narration())
+ if(reduced.matches)$("qtitle").focus({preventScroll:true});else enterCard();speak(narration());if(normal&&soundFiles[q.id]&&!document.hidden)startSound(prepared||prepareSound(q.id),true);else prepared?.audio.pause()
 }
 function forward(){
  if(busy)return;
@@ -298,10 +331,10 @@ function forward(){
  if(index===all.length-1){if(code)openQ(index,"recall");else result();return}
  openQ(index+1,index===1&&code&&!memoryReady?"remember":"question")
 }
-$("ready").onclick=()=>transitionTo(()=>{memoryReady=true;openQ(index)});
-$("skipMemory").onclick=()=>transitionTo(()=>{code="";memoryReady=true;openQ(index)});
+$("ready").onclick=()=>transitionTo(()=>{memoryReady=true;openQ(index)},null,all[index]?.id);
+$("skipMemory").onclick=()=>transitionTo(()=>{code="";memoryReady=true;openQ(index)},null,all[index]?.id);
 $("skipRecall").onclick=()=>transitionTo(()=>{attempt="";result()});
-$("prev").onclick=()=>transitionTo(()=>{if(phase==="recall")openQ(index);else if(index>0)openQ(index-1);else home()});
+$("prev").onclick=()=>transitionTo(()=>{if(phase==="recall")openQ(index);else if(index>0)openQ(index-1);else home()},null,all[phase==="recall"?index:index-1]?.id);
 $("guess").oninput=()=>{$("guess").value=$("guess").value.replace(/\D/g,"").slice(0,5)};
 $("recall").onsubmit=e=>{e.preventDefault();if(busy)return;attempt=$("guess").value;transitionTo(result)};
 $("helpBtn").onclick=()=>{
@@ -309,12 +342,9 @@ $("helpBtn").onclick=()=>{
  if(open){renderQuestionHelp(all[index]);speak(explanationFor(all[index]))}
 };
 $("listen").onclick=()=>{
- if(clip){silence();return}hush();const a=clip=new Audio("/npf/adhd/assets/"+(all[index].id===2?"sorl":"tick")+".mp3");
- $("audioStatus").textContent="";$("listen").textContent="■ Stoppa ljudet";
- const failed=()=>{if(clip===a){silence();$("audioStatus").textContent="Ljudet gick inte att spela. Det går bra att svara ändå."}};
- a.onended=()=>{if(clip===a)silence()};a.onerror=failed;a.play().catch(failed)
+ if(clip){silence();return}hush();startSound(prepareSound(all[index]?.id),false)
 };
-window.addEventListener("pagehide",stop);document.addEventListener("visibilitychange",()=>{if(document.hidden){silence();hush()}});
+window.addEventListener("pagehide",stop);document.addEventListener("visibilitychange",()=>{if(document.hidden){discardPending();silence();hush()}});
 const neutralNames={"ADHD / ADD":"Uppmärksamhet och planering","Autistiska drag":"Sociala situationer, rutiner och intryck","Livshistoria":"Tidigare erfarenheter","Styrkor":"Saker du uppskattar"};
 function summaryData(){
  return sections.map(section=>{
@@ -354,6 +384,7 @@ function guidanceData(){
 }
 function renderGuidance(){
  const root=$("guidanceList");root.replaceChildren();
+ const choose=items=>items[Math.floor(Math.random()*items.length)];
  guidanceData().forEach(item=>{
   const section=document.createElement("section");section.className="guidance-item";
   const heading=document.createElement("h4");heading.textContent=item.title;
@@ -362,13 +393,13 @@ function renderGuidance(){
   if(item.reaction!=="none"){
    const split=item.description.match(/^(.+?frågor om [^.]+\.)\s*(.*)$/s);
    if(split){const intro=document.createElement("p");intro.textContent=split[1];section.append(intro);paragraph.textContent=split[2]}
-   const name=item.reaction==="high"?(item.section==="Autistiska drag"?"club":"spark"):"recognition";
+   const autism=item.section==="Autistiska drag";
+   const name=item.reaction==="high"?(autism?"club":choose(["spark","spark-dog"])):autism?choose(["recognition-cat","recognition-dog"]):choose(["recognition","recognition-fox"]);
    const picture=document.createElement("picture");picture.className="result-reaction";
    const still=document.createElement("source");still.media="(prefers-reduced-motion: reduce)";still.srcset="/npf/adhd/assets/reactions/"+name+".png";
-   const img=document.createElement("img");img.src="/npf/adhd/assets/reactions/"+name+".png";img.alt=name==="club"?"Tre glada djurvänner skålar: One of us!":name==="spark"?"En räv omgiven av stjärnor: Många igenkänningar":"En räv: Lite igenkänning";
+   const img=document.createElement("img");img.src="/npf/adhd/assets/reactions/"+name+".png";img.alt=name==="club"?"Tre glada djurvänner skålar: One of us!":name.startsWith("spark")?"Djurkaraktär: Många igenkänningar":"Djurkaraktär: Lite igenkänning";
    img.width=400;img.height=172;picture.append(still,img);
-   const note=document.createElement("p");note.className="reaction-note";note.textContent="En reaktion på hur du svarade, inte ett besked om en diagnos.";
-   section.append(picture,note);
+   section.append(picture);
    // Play once when the illustration actually comes into view, not while it is offscreen.
    const gif="/npf/adhd/assets/reactions/"+name+".gif";
    if("IntersectionObserver" in window){
